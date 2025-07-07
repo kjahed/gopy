@@ -50,7 +50,7 @@ otherwise parameters can be unnamed in order of field names or named fields
 in which case a new Go object is constructed first
 """
 `)
-	g.pywrap.Printf("if len(kwargs) == 1 and 'handle' in kwargs:\n")
+	g.pywrap.Printf("if len(kwargs) == 1 and 'handle' in kwargs and kwargs['handle'] > -1 :\n")
 	g.pywrap.Indent()
 	g.pywrap.Printf("self.handle = kwargs['handle']\n")
 	g.pywrap.Printf("_%s.IncRef(self.handle)\n", g.pypkgname)

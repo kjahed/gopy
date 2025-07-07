@@ -96,7 +96,7 @@ otherwise parameter is a python list that we copy from
 """
 `)
 		g.pywrap.Printf("self.index = 0\n")
-		g.pywrap.Printf("if len(kwargs) == 1 and 'handle' in kwargs:\n")
+		g.pywrap.Printf("if len(kwargs) == 1 and 'handle' in kwargs and kwargs['handle'] > 0:\n")
 		g.pywrap.Indent()
 		g.pywrap.Printf("self.handle = kwargs['handle']\n")
 		g.pywrap.Printf("_%s.IncRef(self.handle)\n", g.pypkgname)

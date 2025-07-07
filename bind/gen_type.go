@@ -187,7 +187,7 @@ class %[2]s(GoClass):
 handle=A Go-side object is always initialized with an explicit handle=arg
 """
 `)
-	g.pywrap.Printf("if len(kwargs) == 1 and 'handle' in kwargs:\n")
+	g.pywrap.Printf("if len(kwargs) == 1 and 'handle' in kwargs and kwargs['handle'] > 0:\n")
 	g.pywrap.Indent()
 	g.pywrap.Printf("self.handle = kwargs['handle']\n")
 	g.pywrap.Printf("_%s.IncRef(self.handle)\n", g.pypkgname)
