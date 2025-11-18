@@ -500,12 +500,20 @@ func (sym *symtab) typeIdName(t types.Type) string {
 		idn = strings.Replace(idn, "[", "Array_", 1)
 		idn = strings.Replace(idn, "]", "_", 1)
 	}
+	if _, isGeneric := t.(*types.TypeParam); isGeneric {
+		idn = strings.Replace(idn, "[", "TypeParam_", -1)
+		idn = strings.Replace(idn, "]", "_", -1)
+	}
 	idn = strings.Replace(idn, "[]", "Slice_", -1)
 	idn = strings.Replace(idn, "map[", "Map_", -1)
 	idn = strings.Replace(idn, "[", "_", -1)
 	idn = strings.Replace(idn, "]", "_", -1)
 	idn = strings.Replace(idn, "{}", "_", -1)
 	idn = strings.Replace(idn, "*", "Ptr_", -1)
+
+	// Remove commas and spaces from the generated id for generic types
+	idn = strings.ReplaceAll(idn, ",", "_")
+	idn = strings.ReplaceAll(idn, " ", "")
 	return idn
 }
 
